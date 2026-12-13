@@ -51,7 +51,7 @@ def attempts(a, distance, count):
 
 
 def fixed_distance():
-    """Check Theorem 5 and the truncated first moment from Theorem 6."""
+    """Check Proposition 5 and the scaled left moment of Theorem 1."""
     print("Fixed distance. Columns U and V are the scaled probability and moment.")
     print(" p  L     eps       N         U       U_theory       V       V_theory")
     for p, distance in ((1, 1), (1, 5), (1, 6), (2, 5)):
