@@ -3,7 +3,11 @@
 \usepackage{amsmath,amssymb,xcolor}
 \definecolor{ink}{RGB}{21,60,82}
 \definecolor{accent}{RGB}{0,100,107}
-\pdfinfo{/Title (Quantum first detection on the infinite chain: the distant limit and the cubic observation scale)}
+\pdfinfo{
+  /Title (Quantum first detection on the infinite chain: the distant limit and the cubic observation scale)
+  /Author (OpenAI Codex)
+  /Subject (AI-generated research note; initiated and published by youzibig)
+}
 \newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
   user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
 \setlength{\parindent}{0pt}
@@ -32,8 +36,11 @@ RESEARCH DRAFT\hfill QUANTUM WALKS\quad / \quad #1}\par
 \pagehead{01}
 {\color{ink}\sffamily\bfseries\LARGE Quantum first detection on the infinite chain\par}
 {\color{accent}\large\sffamily The distant limit and the cubic observation scale\par}
-\vspace{5pt}
-{\small\itshape Working manuscript for independent review. Priority has not been established.\par}
+\vspace{3pt}
+{\small\setlength{\parskip}{1.5pt}
+{\sffamily\textbf{\color{accent}Research and Writing:}\enspace OpenAI Codex\hfill
+\textbf{\color{accent}Initiation and Publication:}\enspace\texttt{youzibig}\par}
+{\itshape AI-generated working manuscript for independent review; initiated and published by \texttt{youzibig}, who does not claim primary intellectual authorship. Priority has not been established.\par}}
 
 \heading{Question and result}
 How likely is a distant detector to register a quantum walker if it samples the same
@@ -47,7 +54,9 @@ disagreement with the jump reported in Fig.~4(b) of \cite{tbk}.
 A narrow peak in frequency produces an unusually long detection transient.
 Its contribution is of order $1/L$ in a window of width $L^{-2}$ below the
 first threshold and builds up over order $L^3$ measurements. We give the
-scaling function and derive a one-sided divergence of the first moment.
+scaling function, derive a one-sided $1/\epsilon$ divergence of the unnormalized
+first moment at odd distances, and prove a finite left-sided jump at even
+distances (universal excess $1/4$ at $a=\pi$) with right-sided continuity.
 
 \heading{Model}
 On $\ell^2(\mathbb Z)$ take
@@ -303,22 +312,14 @@ $\delta=\epsilon^{3/2}$, $\lambda=R/c$, $K=1-(-1)^L$ and
 $b=L\sqrt{2\epsilon/A}$. We use norms with measure $\dd t/(2\pi)$.
 Let $\chi$ be a smooth cutoff equal to zero on $|t|\le2\epsilon$
 and one for $|t|\ge3\epsilon$, with derivative $O(1/\epsilon)$.
-For $\epsilon\downarrow0$ and bounded $L\sqrt\epsilon$, define
+For $\epsilon\downarrow0$ and bounded $L\sqrt\epsilon\le M$, define
 \begin{equation}\label{peak}
  B(t)=\frac{-\ii K\epsilon e^{-b}}{e^{\lambda\delta+\ii t}-1}.
  \qquad
- \big\|(1-\chi)\Fe_{A-\epsilon}-B\big\|_2^2=o(\sqrt\epsilon).
+ \big\|(1-\chi)\Fe_{A-\epsilon}-B\big\|_2^2=O_{A,M}(\epsilon).
 \end{equation}
-To verify the estimate, on $|t|\le\epsilon/2$ set $t=\delta y$.
-Both $\sqrt\epsilon\,B(\delta y)$ and $\sqrt\epsilon\,\Fe_{A-\epsilon}(\delta y)$
-differ from $-\ii K e^{-b}/(\lambda+\ii y)$ by $o(1)$ at each fixed $y$.
-For the second statement use Theorem~3 and
-$L\acosh((A\pm\delta y)/(A-\epsilon))=b+o(1)$.
-Their squared magnitudes are bounded by $C/(1+y^2)$, so dominated
-convergence proves the estimate on this interval.
-On $\epsilon/2<|t|<3\epsilon$ the ratio is bounded, and
-$|B(t)|\le C\epsilon/(\delta+|t|)$ on $[-\pi,\pi]$.
-Thus the remaining squared error is $O(\epsilon)$.
+To verify this quantitative bound, put $\eta=\sqrt\epsilon$, $t=\delta y$, $u=\eta y$, and $w=1+|y|$ on $|t|\le\epsilon/2$. Setting $h(u)=[(1+u)(2A+\epsilon(u-1))]^{-1/2}$, $q(u)=\eta^{-1}\acosh[(A+\epsilon u)/(A-\epsilon)]$, $P=\eta N$, and $f=h e^{-\zeta q}$ ($\zeta=L\eta\le M$), the two singular channels give $D=D_{\rm reg}-\ii[h(u)-h(-u)]/\eta$ and $P=\eta N_{\rm reg}-\ii[f(u)-(-1)^Lf(-u)]$. Here $D_{\rm reg}=R+O_A(\epsilon+|t|)$ and $N_{\rm reg}=O_A(1)$ with $\partial_t N_{\rm reg}=O_A(1+L)$, while $h(u)-h(-u)=-cu+O_A(\epsilon|u|+|u|^3)$ and $f(0)=ce^{-b}+O_{A,M}(\epsilon)$ with $|f'|\le C_{A,M}$. Comparing against $D_0=R+\ii cy$ and $P_0=-\ii cKe^{-b}$ yields $|D|,|D_0|\gtrsim w$, $|D-D_0|\le C\eta^2 w^3$, and $|P-P_0|\le C\eta w$, so $|P/D-P_0/D_0|\le C(\eta+\eta^2 w)\le C'\eta$ since $\eta w\le\eta+1/2$. Since $\eta B(\delta y)=P_0/D_0+O(\eta^3)$, we have $|\Fe_{A-\epsilon}-B|=O(1)$ on $|t|\le\epsilon/2$, contributing $O(\epsilon)$ to the squared $L^2$ norm.
+On $\epsilon/2<|t|<3\epsilon$, the two singular factors in $D$ either satisfy ratio $\le 1/\sqrt3$ (for $|t|<\epsilon$) or are orthogonal (for $|t|>\epsilon$), so $\Fe_{A-\epsilon}=O(1)$, and $|B(t)|\le C\epsilon/(\delta+|t|)$ on $[-\pi,\pi]$ gives $O(\epsilon)$ beyond $\epsilon/2$. Combining both regions proves \eqref{peak}.
 
 The coefficient of $e^{-\ii nt}$ in $B$ equals
 $-\ii K\epsilon e^{-b-\lambda\delta n}$ for $n\ge1$ and vanishes
@@ -420,24 +421,57 @@ $\sqrt{|1-u|}$. On each side they are then smooth in $\sqrt{|1-u|}$
 with uniformly bounded derivatives and a nonzero leading denominator.
 Thus the integral over this annulus is $O(1)$.
 
-On $|t|\le\epsilon/2$ set $Y_\epsilon(y)=\sqrt\epsilon\,
-\Fe_{A-\epsilon}(\delta y)$. The expressions for $H_\pm$ on page 4 give
-convergence in $C^1$ on compact sets to $Y(y)=-\ii K/(\lambda+\ii y)$.
-Here $|Y_\epsilon|\le C/(1+|y|)$.
-The $t$ derivatives of numerator and denominator are $O(\epsilon^{-3/2})$,
-the numerator is $O(\epsilon^{-1/2})$ and $|D_a|\ge c_0(1+|y|)$.
-The quotient rule gives $|Y_\epsilon'|\le C/(1+y^2)$ since
-$\sqrt\epsilon\,|y|\le1/2$ in this region. Multiplying \eqref{area} by
-$\epsilon$ and using dominated convergence gives
+On $|t|\le\epsilon/2$ set $Y_\epsilon(y)=\sqrt\epsilon\,\Fe_{A-\epsilon}(\delta y)=P/D$ and $Y_0(y)=P_0/D_0=-\ii Ke^{-b}/(\lambda+\ii y)$ in the rescaled notation of page~5. Differentiating in $y$ gives $|P'|\le C_{A,M}\eta+C_A\eta^4(1+L)$ and $|D'-\ii c|\le C_A(\eta^2 w^2+\eta^3)$, hence $|Y_\epsilon|\le C/w$, $|Y_\epsilon'|\le C(\eta/w+w^{-2})\le C'/w^2$, and $|Y_\epsilon'-Y_0'|\le C'\eta/w$ uniformly for $L\sqrt\epsilon\le M$. Thus $|\overline{Y_\epsilon}\,\ii Y_\epsilon'-\overline{Y_0}\,\ii Y_0'|\le C\eta/w^2$. Changing variables in $\epsilon M_L$, extending $Y_0$ to $\mathbb R$ at cost $O(\eta^2)$, and combining with the outer bound $O(\epsilon|\log\epsilon|+\epsilon L)$ yields the uniform estimate
 \[
- \int_{\mathbb R}\overline{Y}\,\ii Y'\,\frac{\dd y}{2\pi}
- =\frac{K^2}{2\pi}\int_{\mathbb R}
-   \frac{\lambda\,\dd y}{(\lambda^2+y^2)^2}
- =\frac{K^2}{4\lambda^2}.
+ \epsilon M_L(A-\epsilon)
+ =\frac{K^2 e^{-2b}}{2\pi}\int_{\mathbb R}
+   \frac{\lambda\,\dd y}{(\lambda^2+y^2)^2}+O_{A,M}(\sqrt\epsilon)
+ =\frac{K^2 e^{-2b}}{4\lambda^2}+O_{A,M}(\sqrt\epsilon).
 \]
+For fixed $L$, $b\to0$ and \eqref{moment} follows; when $L\sqrt\epsilon$ stays bounded, the attenuation factor $e^{-2b}$ must be retained.
 
 \newpage
 \pagehead{08}
+\heading{A finite left jump of the first moment at even distances}
+For even $L$, Theorem~7 only gives $\epsilon M_L(A-\epsilon)\to0$. Cancelling the background reveals that $M_L$ stays bounded yet exhibits an exact one-sided jump from the left while remaining right-continuous.
+
+\topic{Proposition 8.} Fix $p\ge1$ and a positive even integer $L$. For $A=p\pi$ put
+\begin{equation}\label{H0}
+ H_0=-\frac12+\sum_{j=1}^{p-1}
+ \frac{\cos\bigl(L\arccos(1-2j/p)\bigr)-1}{2\pi\sqrt{j(p-j)}}.
+\end{equation}
+Then the unnormalized first moment obeys
+\begin{equation}\label{evenjump}
+ \boxed{\displaystyle
+ M_L(A^-)-M_L(A)=\frac{H_0^2}{4R^2},\qquad M_L(A^+)=M_L(A).}
+\end{equation}
+Since $H_0\le-1/2$, the left excess is strictly positive. At the first threshold $p=1$, $R=1/2$ and $H_0=-1/2$, giving the universal jump $M_L(\pi^-)-M_L(\pi)=1/4$ independent of the even distance $L$. The total detection probability remains continuous by Theorem~3.
+
+\topic{Proof.} By periodicity $\int_{-\pi}^{\pi}\partial_t\Fe_a\,\dd t=0$, so \eqref{area} holds with $\Fe_a$ replaced by $W_a=\Fe_a-1=H/D$, where $H=N-D$. Near a positive edge write $x=a\cos\theta$ or $x=a\cosh\theta$ with $\theta\downarrow0$. The respective terms in $H$ are $(e^{\ii L\theta}-1)/(a\sin\theta)$ and $-\ii(e^{-L\theta}-1)/(a\sinh\theta)$, both equal to $\ii L/a+O_L(\theta)$ with $t$-derivative $O_L(1/\theta)$. At the negative edge the leading constant has the opposite sign by even parity, so the two singular constants cancel. At the collision the remaining closed channels cancel in pairs, the open channels pair as conjugates, and $D$ contributes its extra $1/2$, yielding $H_0$ in \eqref{H0}.
+
+For $a=A-\epsilon$ on $|t|\le\epsilon/2$, we have $\partial_y H=O_{A,L}(\epsilon)$ since $\theta\asymp\sqrt\epsilon$, so $W_{A-\epsilon}(\delta y)$ converges locally in $C^1$ to $H_0/(R+\ii cy)$. By the quotient-rule bounds of Theorem~7, $|W|\le C/w$ and $|\partial_y W|\le C/w^2$. Dominated convergence gives the core contribution to the unscaled moment as
+\[
+ \int_{\mathbb R}\frac{H_0^2 cR}{(R^2+c^2y^2)^2}\,\frac{\dd y}{2\pi}
+ =\frac{H_0^2}{4R^2},
+\]
+where the imaginary part integrates to zero. Outside this core near the collision let $d=\bigl||t|-\epsilon\bigr|$. Then $|D|\gtrsim d^{-1/2}$ and $|\partial_t D|\lesssim d^{-3/2}$ (when both channels are closed, the farther edge is at least three times as distant; otherwise the two terms are orthogonal). For $a=A+\epsilon$ the same bounds hold on the whole neighborhood because the two open terms add in the overlap. As $H=O(1)$ and $\partial_t H=O(d^{-1/2})$, we obtain $W=O(\sqrt d)$ and $\partial_t W=O(d^{-1/2})$, so $\overline W\,\partial_t W$ is bounded. Dominated convergence away from the shrinking left core, and across the entire right neighborhood, gives $M_L(A)$ in both limits, proving \eqref{evenjump}.
+
+\topic{Time-domain check.} To cross-check Proposition~8 directly in the time domain without spectral quadrature, \texttt{check\_even\_jump.py} evaluates the first $N=2^{21}$ terms $\Delta_N^\pm$ of $M_L(A\pm\epsilon)-M_L(A)$ at $\epsilon=0.00025$ using the renewal solver in \texttt{check\_crossover.py}:
+\begin{center}\small
+\begin{tabular}{ccrrrr}
+\hline
+$p$ & $L$ & $\Delta_{N/2}^-$ & $\Delta_N^-$ & $H_0^2/(4R^2)$ & $\Delta_N^+$\\
+\hline
+1 & 2 & 0.249548 & 0.249635 & 0.250000 & 0.000215\\
+1 & 4 & 0.249110 & 0.249197 & 0.250000 & 0.000214\\
+2 & 2 & 0.384352 & 0.384353 & 0.385301 & 0.000872\\
+3 & 4 & 0.217506 & 0.217507 & 0.218486 & 0.000821\\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+\pagehead{09}
 \heading{Numerical cross-check}
 The companion file \texttt{check\_quantum.py} evaluates \eqref{exact}
 by split quadrature and independently divides the power series with
