@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{21,60,82}
+\definecolor{accent}{RGB}{0,100,107}
+\pdfinfo{/Title (Quantum first detection on the infinite chain: the distant limit and the cubic observation scale)}
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]}
+  user{/Subtype /Link /A << /S /URI /URI (#1) >>}{\color{accent}#2}\pdfendlink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\pagehead}[1]{\noindent{\color{accent}\small\sffamily
+RESEARCH DRAFT\hfill QUANTUM WALKS\quad / \quad #1}\par
+\vspace{1pt}{\color{ink}\hrule}\vspace{9pt}}
+\newcommand{\heading}[1]{\par\medskip{\large\color{ink}\sffamily\bfseries #1}\par}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\av}{\frac{\dd\omega}{2\pi}}
+\newcommand{\ind}{\mathbf{1}_{\{L\,\mathrm{odd}\}}}
+\newcommand{\Tor}{\mathbb{T}}
+\newcommand{\Fe}{\mathcal F}
+\newcommand{\hN}{P_L^{[N]}}
+\linespread{1.07}
+\renewcommand{\arraystretch}{1.22}
+\begin{document}
+\pagehead{01}
+{\color{ink}\sffamily\bfseries\LARGE Quantum first detection on the infinite chain\par}
+{\color{accent}\large\sffamily The distant limit and the cubic observation scale\par}
+\vspace{5pt}
+{\small\itshape Working manuscript for independent review. Priority has not been established.\par}
+
+\heading{Question and result}
+How likely is a distant detector to register a quantum walker if it samples the same
+site indefinitely? Thiel, Barkai and Kessler \cite{tbk} conjectured after their
+Eq.~(15) that this probability has a large-distance limit even above the first
+critical period. We derive a single integral for all fixed positive periods.
+Interference between different energies with the same sampled phase gives
+an oscillatory correction of order $O(L^{-1/2})$ above threshold.
+At fixed odd distance $L$ we obtain a continuous square-root cusp, in
+disagreement with the jump reported in Fig.~4(b) of \cite{tbk}.
+A narrow peak in frequency produces an unusually long detection transient.
+Its contribution is of order $1/L$ in a window of width $L^{-2}$ below the
+first threshold and builds up over order $L^3$ measurements. We give the
+scaling function and derive a one-sided divergence of the first moment.
+
+\heading{Model}
+On $\ell^2(\mathbb Z)$ take
+$H=-\gamma\sum_{j\in\mathbb Z}(|j+1\rangle\langle j|+|j\rangle\langle j+1|)$,
+with $\gamma>0$. Start at $|L\rangle$ with integer $L\ge 1$. At times
+$\tau,2\tau,\ldots$ measure the projector $|0\rangle\langle0|$ and stop at
+the first click. Write $U=\exp(-\ii H\tau/\hbar)$,
+$Q=1-|0\rangle\langle0|$, and $a=2\gamma\tau/\hbar$. The probability of
+ever detecting the particle is
+\begin{equation}
+ P_L(a)=\sum_{n\ge1}|\phi_n|^2,\qquad
+ \phi_n=\langle0|U(QU)^{n-1}|L\rangle .
+\end{equation}
+The infinite chain is fixed from the outset. The infinite sum precedes the
+limit in distance. The first threshold is $a=\pi$.
+
+\heading{The limiting curve}
+For $\omega\in\Tor=\mathbb R/(2\pi\mathbb Z)$ put $x_m=\omega+2\pi m$,
+$I=\{m:|x_m|<a\}$, $d(x)=\sqrt{a^2-x^2}$ inside the band and
+$h(x)=\sgn(x)/\sqrt{x^2-a^2}$ outside. Define
+\begin{equation}\label{den}
+ D_a(\omega)=\frac12+\sum_{m\in I}\frac1{d(x_m)}
+       -\ii\lim_{M\to\infty}\sum_{\substack{|m|\le M\\ |x_m|>a}}h(x_m).
+\end{equation}
+The paired tail is $O_a(m^{-2})$ for bounded $\omega$. Shifting the summation
+index by a fixed integer leaves the limit unchanged. Band edges form a finite
+exceptional set in $\Tor$ and are omitted in integrals.
+
+\topic{Theorem 1.} For every fixed $a>0$,
+\begin{equation}\label{limit}
+ \boxed{\displaystyle
+ \lim_{L\to\infty}P_L(a)=P_\infty(a)
+ =\int_{\Tor}\frac{\sum_{m\in I}d(x_m)^{-2}}{|D_a(\omega)|^2}\,\av .}
+\end{equation}
+The integrand lies between zero and one since $\Re D_a=\tfrac12+\sum_I1/d$.
+It varies continuously with $a$ away from the edges, so dominated convergence
+gives continuity of $P_\infty$ on $(0,\infty)$. For small $a$ the sole open
+channel has $|\omega|<a$ and the integrand there equals $1+O(a)$ uniformly.
+Thus $P_\infty=a/\pi+O(a^2)$, consistent with the small-period limit in \cite{tbk}.
+
+\newpage
+\pagehead{02}
+\heading{An exact formula on the unit circle}
+For $|z|<1$ write
+\[
+ G_j(z)=\langle0|(1-zU)^{-1}|j\rangle
+ =\int_{-\pi}^{\pi}\frac{e^{\ii jk}}{1-ze^{\ii a\cos k}}\,\frac{\dd k}{2\pi}.
+\]
+The renewal identity \cite{renew,tbk} gives
+$\Phi_L(z)=\sum_{n\ge1}\phi_nz^n=G_L(z)/G_0(z)$.
+Indeed, expanding $U$-propagation at the first visit to the projector gives
+$\langle0|U^n|L\rangle=\sum_{j=1}^n\langle0|U^{n-j}|0\rangle\phi_j$.
+The real part of $G_0$ exceeds $1/2$. Norm loss telescopes to
+$\sum_{n=1}^N|\phi_n|^2=1-\|(QU)^N|L\rangle\|^2$, so the radial functions
+$\Phi_L(r e^{-\ii\omega})$ converge in $L^2(\Tor)$ as $r\uparrow1$ by
+Parseval. The pointwise limit computed below agrees almost everywhere with
+this $L^2$ limit by passage to a subsequence.
+
+\topic{Resolvent expansion.} Set $z=e^{-\eta-\ii\omega}$, $\eta>0$.
+The cotangent expansion \cite{dlmf} gives, with symmetric summation,
+\[
+ \frac1{1-ze^{\ii a\cos k}}
+ =\frac12-\ii\sum_{m\in\mathbb Z}
+       \frac1{x_m-\ii\eta-a\cos k}.
+\]
+The paired tail converges uniformly in $k$. For $w$ off $[-a,a]$ let
+$S(w)=\sqrt{w^2-a^2}$ with $S(w)\sim w$ at infinity and set
+$\rho(w)=(w-S(w))/a$. The contour $u=e^{\ii k}$ encloses only the root
+$u=\rho(w)$ of $u^2-2wu/a+1=0$. Its residue gives
+\[
+ \int_{-\pi}^{\pi}\frac{e^{\ii jk}}{w-a\cos k}\,\frac{\dd k}{2\pi}
+ =\frac{\rho(w)^j}{S(w)},\qquad j\ge0 .
+\]
+For $w=x-\ii0$ in the band, $S=-\ii d(x)$ and $\rho=e^{\ii k(x)}$
+where $k(x)=\arccos(x/a)$. Outside, $1/S=h(x)$ and
+$\rho(x)=\sgn(x)e^{-\acosh(|x|/a)}$. Passing to the boundary is valid
+away from edges by the uniform paired tail. The denominator becomes
+\eqref{den}. For $L\ge1$ the numerator and probability are
+\begin{align}
+ N_L(\omega)&=
+ \underbrace{\sum_{m\in I}\frac{e^{\ii Lk(x_m)}}{d(x_m)}}_{O_L(\omega)}
+ \ \underbrace{-\ii\sum_{|x_m|>a} h(x_m)\rho(x_m)^L}_{E_L(\omega)},
+ \label{num}\\
+ P_L(a)&=\int_{\Tor}|N_L(\omega)/D_a(\omega)|^2\,\av .\label{exact}
+\end{align}
+Here $N_L=O_L+E_L$. The terms describe propagating and evanescent modes.
+
+\topic{Edge control.} At fixed $a$, a folded edge at distance $r$ produces a
+singularity proportional to $r^{-1/2}$ in $D_a$. When two edges coincide,
+one channel is open and one closed on either side, so the singularities
+are in orthogonal complex directions. Hence $|D_a|\ge c_a r^{-1/2}$
+locally. Also $|O_L/D_a|\le1$. Each nearby closed term after division is
+bounded by $C_a e^{-c_a L\sqrt r}$. All separated closed terms together
+are exponentially small since $\sum |h\rho|$ converges in the tail.
+Thus $E_L/D_a$ is bounded uniformly in $L$ and its $L^1$ norm is
+$O_a(L^{-2})$. Dropping it in \eqref{exact} costs $O_a(L^{-2})$.
+
+\newpage
+\pagehead{03}
+\heading{Dephasing and the finite-distance correction}
+The diagonal part of $|O_L/D_a|^2$ gives \eqref{limit}. Group the remaining
+pairs by index difference $q\ge1$. For $b=\pi q<a$, unfold the first
+frequency $x_m$ to the real line, then set $t=x_m+b$. The intervals
+of length $2\pi$ tile the real line once. The contribution of a pair
+and its conjugate, summed over $m$, is
+\begin{align}
+ C_q(L)&=\frac1\pi\int_{-(a-b)}^{a-b}F_q(t)\cos(L\psi_q(t))\,\dd t ,
+ \qquad W(x)=|D_a(x)|^{-2},\label{pairs}\\
+ F_q(t)&=\frac{W(t-b)}{d(t-b)d(t+b)},\qquad
+ \psi_q(t)=k(t-b)-k(t+b).\nonumber
+\end{align}
+No positive-measure overlap exists for $b\ge a$.
+Extend $W$ by zero at folded edges. Since $W=O_a(r)$ there, $F_q$
+is bounded and vanishes at the endpoints. The derivative
+$\psi_q'=1/d(t+b)-1/d(t-b)$ vanishes only at zero. On each half
+interval the change of variables $u=\psi_q(t)$ gives an $L^1$ density,
+because its integral in absolute value equals the integral of $|F_q|$.
+The Riemann--Lebesgue lemma therefore gives $C_q(L)\to0$.
+Only finitely many $q$ occur. This proves Theorem~1.
+
+\topic{Proposition 2.} Writing $b_q=\pi q$ and $s_q=\sqrt{a^2-b_q^2}$
+for $1\le q<a/\pi$, we have at fixed $a>\pi$
+\begin{equation}\label{corr}
+ P_L(a)=P_\infty(a)+
+ \sum_{1\le q<a/\pi}
+ \frac{W(b_q)\cos\!\left(2L\arcsin(b_q/a)+\pi/4\right)}
+      {\sqrt{\pi b_q s_q L}}
+ +O_a(L^{-1}).
+\end{equation}
+For $0<a\le\pi$ the edge estimate alone gives
+$P_L(a)=P_\infty(a)+O_a(L^{-2})$. All constants here may depend on $a$.
+
+\topic{Proof.} For $b=b_q$ and $s=s_q$, direct differentiation gives
+\[
+ \psi_q(0)=2\arcsin(b/a),\qquad
+ \psi_q''(0)=2b/s^3,\qquad F_q(0)=W(b)/s^2 .
+\]
+The last identity uses periodicity. Near a regular stationary point
+the one-dimensional stationary-phase formula with a smooth cutoff
+gives \eqref{corr}, since the prefactor is
+$\pi^{-1}F_q(0)\sqrt{2\pi/(L\psi_q''(0))}$.
+For clarity about the error, on each side of every folded edge $W$
+has a convergent expansion in $\sqrt r$ beginning at order $r$.
+This follows by factoring $r^{-1/2}$ out of $D_a$ and using the nonzero
+leading coefficient above. The remaining terms are analytic there by
+local uniform convergence of the paired series.
+
+Off the stationary point, $F_q/\psi_q'$ is piecewise of bounded
+variation, including the endpoints where $F_q=O(\sqrt r)$ and
+$1/\psi_q'=O(\sqrt r)$. Integration by parts gives $O_a(L^{-1})$.
+If the stationary point itself is a folded edge of another channel,
+$F_q=O(|t|)$ and $\psi_q'$ has a simple zero. Their quotient has finite
+one-sided limits and integrable one-sided derivatives by the same
+square-root expansions. Integration by parts separately on the two sides
+gives $O_a(L^{-1})$, as required by $W(b)=0$.
+
+\newpage
+\pagehead{04}
+\heading{Continuity at colliding band edges}
+\topic{Theorem 3.} For every fixed $L\ge1$ and $p=1,2,\ldots$, put
+\[
+ A=p\pi,\qquad c=(2A)^{-1/2},\qquad
+ R=\frac12+\sum_{j=1}^{p-1}\frac1{2\pi\sqrt{j(p-j)}} .
+\]
+Then, as $\epsilon\downarrow0$,
+\begin{align}
+ P_L(A-\epsilon)&=P_L(A)+\ind\,\frac{2c}{R}\sqrt\epsilon+
+      o_{A,L}(\sqrt\epsilon),\label{left}\\
+ P_L(A+\epsilon)&=P_L(A)+O_{A,L}(\epsilon|\log\epsilon|).\label{right}
+\end{align}
+In particular there is no finite jump. At $A=\pi$ the odd-distance
+coefficient is $4/\sqrt{2\pi}$ in the variable $a=2\gamma\tau/\hbar$.
+
+\topic{Proof outside the narrow interval.} Use the coordinate
+$\omega=A+t\bmod 2\pi$ near the collision. The two special frequencies
+are $A+t$ and $-A+t$. All other contributions to $D_a$ and $N_L$
+are smooth near $(a,t)=(A,0)$. For $2\epsilon<|t|<t_0$ and
+$|a-A|\le\epsilon$, one special channel is open and one closed.
+Both singular factors are $O_A(|t|^{-1/2})$ and
+$|D_a|\gtrsim_A |t|^{-1/2}$. Their $a$ derivatives, including the
+phases for fixed $L$, are $O_{A,L}(|t|^{-3/2})$. The derivative of
+$|N_L/D_a|^2$ is thus $O_{A,L}(|t|^{-1})$. The integral changes by
+$O_{A,L}(\epsilon|\log\epsilon|)$ there and by $O_{A,L}(\epsilon)$
+away from the neighborhood. On $\epsilon<|t|\le2\epsilon$ the open
+and closed singularities have orthogonal directions and the ratio is
+bounded. For $a=A+\epsilon$ both are open on $|t|<\epsilon$, so the same
+bound holds by positivity. This proves \eqref{right}. The critical
+integral over $|t|\le2\epsilon$ itself is $O_{A,L}(\epsilon)$.
+
+\topic{The two closed channels.} Take $a=A-\epsilon$, $|t|<\epsilon$ and
+$H_\pm=[(A\pm t)^2-a^2]^{-1/2}$. The denominator is
+$D_a=R+O_A(\epsilon+|t|)-\ii(H_+-H_-)$ because the regular exterior
+terms cancel at $t=0$ by symmetry. The interior terms at the collision
+give the sum in $R$. Set $t=\epsilon^{3/2}y$. For fixed $y$,
+\[
+ D_a\longrightarrow R+\ii cy,\qquad
+ \sqrt\epsilon\,N_L\longrightarrow-\ii c(1-(-1)^L).
+\]
+Indeed $\sqrt\epsilon H_\pm\to c$ and $H_+-H_-\to-cy$.
+For $|t|\le\epsilon/2$, the mean value theorem yields
+$|H_+-H_-|\gtrsim_A |t|\epsilon^{-3/2}$. The regular imaginary part is
+$O_A(|t|)$, so $\epsilon |N_L/D_a|^2\le C_A/(1+y^2)$.
+On $\epsilon/2<|t|<\epsilon$ the larger $H_\pm$ dominates their
+difference by a fixed factor, hence the ratio is bounded.
+Dividing the narrow integral by $\sqrt\epsilon$ and applying dominated
+convergence gives
+\[
+ \frac{c^2(1-(-1)^L)^2}{2\pi}
+ \int_{\mathbb R}\frac{\dd y}{R^2+c^2y^2}
+ =\ind\,\frac{2c}{R}.
+\]
+This proves \eqref{left}. For even $L$ the left error also has order
+$O_{A,L}(\epsilon|\log\epsilon|)$. In the region $|t|<\epsilon$,
+$N_L-D_a=O_{A,L}(1)$ since $H_\pm(\rho(\pm A+t)^L-1)=O_{A,L}(1)$
+by even parity. Thus the ratio there stays bounded.
+
+\newpage
+\pagehead{05}
+\heading{The first threshold at large distance}
+\topic{Corollary 4.} For fixed $v\ge0$, set $a_L=\pi-\pi v^2/(8L^2)$.
+Along integer distances,
+\begin{equation}\label{scaling}
+ L\left[P_L(a_L)-P_\infty(a_L)\right]
+       =\ind\,v e^{-v}+o(1).
+\end{equation}
+The odd-distance excess in this window peaks in the limiting profile
+at $v=1$. Its height scales as $1/(eL)$ and its offset in $a$ as
+$\pi/(8L^2)$. This is a local statement about the excess over the
+limiting curve.
+
+\topic{Proof.} For $v=0$ use the edge estimate at $\pi$. For $v>0$
+put $\epsilon=\pi-a_L$. Outside the narrow interval $|t|<\epsilon$
+there is just one open channel, whose squared contribution equals the
+limiting integrand. Near the collision the closed channel has decay
+factor at most $\exp(-c_0 L\sqrt{|t|+\epsilon})$ for some $c_0>0$.
+Its prefactor divided by $D_a$ is uniformly bounded since the open
+singularity is at least comparable. Elsewhere the closed sum is
+exponentially small. The integrated difference outside is $O(L^{-2})$.
+
+Inside the interval there is no open channel. The bounds for dominated
+convergence in Theorem~3 are uniform in $L$ because
+$|\rho|^L\le|\rho|$ for closed channels. At fixed $y$,
+$L\acosh((\pi\pm\epsilon^{3/2}y)/a_L)\to v/2$.
+The two numerator terms therefore acquire the same factor $e^{-v/2}$.
+Applying dominated convergence along each parity subsequence multiplies
+the probability coefficient in \eqref{left} by $e^{-v}$. Now
+$4L\sqrt{\epsilon}/\sqrt{2\pi}=v$.
+
+\heading{Separating the narrow peak}
+Return to $A=p\pi$ and let $t$ be the signed frequency offset from $A$.
+Put $\Fe_a(t)=\Phi_L(e^{-\ii(A+t)})$ using boundary values,
+$\delta=\epsilon^{3/2}$, $\lambda=R/c$, $K=1-(-1)^L$ and
+$b=L\sqrt{2\epsilon/A}$. We use norms with measure $\dd t/(2\pi)$.
+Let $\chi$ be a smooth cutoff equal to zero on $|t|\le2\epsilon$
+and one for $|t|\ge3\epsilon$, with derivative $O(1/\epsilon)$.
+For $\epsilon\downarrow0$ and bounded $L\sqrt\epsilon$, define
+\begin{equation}\label{peak}
+ B(t)=\frac{-\ii K\epsilon e^{-b}}{e^{\lambda\delta+\ii t}-1}.
+ \qquad
+ \big\|(1-\chi)\Fe_{A-\epsilon}-B\big\|_2^2=o(\sqrt\epsilon).
+\end{equation}
+To verify the estimate, on $|t|\le\epsilon/2$ set $t=\delta y$.
+Both $\sqrt\epsilon\,B(\delta y)$ and $\sqrt\epsilon\,\Fe_{A-\epsilon}(\delta y)$
+differ from $-\ii K e^{-b}/(\lambda+\ii y)$ by $o(1)$ at each fixed $y$.
+For the second statement use Theorem~3 and
+$L\acosh((A\pm\delta y)/(A-\epsilon))=b+o(1)$.
+Their squared magnitudes are bounded by $C/(1+y^2)$, so dominated
+convergence proves the estimate on this interval.
+On $\epsilon/2<|t|<3\epsilon$ the ratio is bounded, and
+$|B(t)|\le C\epsilon/(\delta+|t|)$ on $[-\pi,\pi]$.
+Thus the remaining squared error is $O(\epsilon)$.
+
+The coefficient of $e^{-\ii nt}$ in $B$ equals
+$-\ii K\epsilon e^{-b-\lambda\delta n}$ for $n\ge1$ and vanishes
+otherwise. In particular, the peak contributes a geometric sequence
+on the time scale $\delta^{-1}$. The next two results control errors
+when only finitely many measurements are available.
+
+\newpage
+\pagehead{06}
+\heading{Detection within a finite observation horizon}
+Write $\hN(a)=\sum_{n=1}^N|\phi_n(a)|^2$ and let $\Pi_N$ project onto
+the modes $e^{-\ii nt}$ with $1\le n\le N$. The frequency shift by $A$
+only multiplies the coefficients by phases, so $\hN(a)=\|\Pi_N\Fe_a\|_2^2$.
+
+\topic{Theorem 5.} For fixed $L,p$, uniformly over all integers $N\ge0$,
+\begin{equation}\label{fixedtime}
+ \hN(A-\epsilon)-\hN(A)
+ =\frac{K^2\sqrt\epsilon}{2\lambda}
+   (1-e^{-2\lambda N\delta})+o(\sqrt\epsilon).
+\end{equation}
+\topic{Proof.} Set $\Delta=\Fe_{A-\epsilon}-\Fe_A$.
+For $|t|\ge2\epsilon$ the estimates on page 4 applied to the complex
+ratio give $|\Delta|\le C\epsilon/|t|$.
+Since $\Fe_A$ is bounded, \eqref{peak} gives
+$\|\Delta-B\|_2^2=o(\sqrt\epsilon)$. By the inner bound
+$|\Fe_{A-\epsilon}(t)|\le C\epsilon/(\delta+|t|)$ for
+$|t|\le\epsilon/2$ and the outer bounds,
+$\|\Delta\|_1=O(\epsilon|\log\epsilon|)$.
+The geometric sum for $\|\Pi_N B\|_2^2$ is
+$K^2\epsilon^2e^{-2b}(1-e^{-2\lambda N\delta})/(e^{2\lambda\delta}-1)$.
+Since $b\to0$ and $\|B\|_2=O(\epsilon^{1/4})$, projection and
+Cauchy--Schwarz allow $B$ to be replaced by $\Delta$ with squared-norm
+error $o(\sqrt\epsilon)$ uniformly in $N$.
+
+For the cross term, the coefficients of $\Fe_A$ are $O(1/n)$ by bounded
+variation, from the one-sided expansions in $\sqrt{|t|}$ of the ratio.
+Through $n\le\epsilon^{-1}$, bound each coefficient of $\Delta$ by
+$\|\Delta\|_1$. The resulting sum of products is $O(\epsilon\log^2\epsilon)$.
+Above this cutoff Cauchy--Schwarz gives $O(\sqrt\epsilon\,\|\Delta\|_2)
+=O(\epsilon^{3/4})$. Both estimates are uniform under truncation.
+
+\topic{Theorem 6.} At $a_L=\pi-\pi v^2/(8L^2)$ with $v>0$ fixed,
+if $N/L^3\to s\in(0,\infty]$, then
+\begin{equation}\label{joint}
+ L\big[\hN(a_L)-P_\infty(a_L)\big]
+ =\ind\,v e^{-v}(1-e^{-\pi^2v^3s/16})+o(1).
+\end{equation}
+\topic{Proof.} For $L\sqrt\epsilon$ bounded, differentiating the ratio for
+$|t|\ge2\epsilon$ gives
+$|\Fe_{A-\epsilon}'|\le C(1/|t|+L/\sqrt{|t|})$.
+The first term comes from differentiating the inverse square roots and
+the second from the powers of $\rho$. Thus
+$\|(\chi\Fe_{A-\epsilon})'\|_2^2=O(\epsilon^{-1}+L^2|\log\epsilon|)$.
+Parseval bounds its squared tail above $N$ by this quantity divided by
+$N^2$, which is $o(\sqrt\epsilon)$ for $N\delta$ bounded below.
+By \eqref{peak} the full squared tail equals that of $B$ up to
+$o(\sqrt\epsilon)$, hence equals
+$K^2\sqrt\epsilon\,e^{-2b-2\lambda N\delta}/(2\lambda)+o(\sqrt\epsilon)$.
+At the first threshold $2b=v$ and $2\lambda N\delta=\pi^2v^3N/(16L^3)$.
+Subtract the tail from \eqref{scaling}. The same proof covers $s=0$
+if $N/(L^{3/2}\sqrt{\log L})\to\infty$.
+
+\newpage
+\pagehead{07}
+\heading{A small probability can dominate the first moment}
+Define the unnormalized first moment $M_L(a)=\sum_{n\ge1} n|\phi_n(a)|^2$.
+The mean attempt index conditional on detection is $M_L/P_L$.
+
+\topic{Theorem 7.} For fixed distance $L$ and every $a>0$, $M_L(a)$ is finite.
+Nevertheless, at each $A=p\pi$,
+\begin{equation}\label{moment}
+ \lim_{\epsilon\downarrow0}\epsilon M_L(A-\epsilon)
+ =\frac{K^2}{4\lambda^2}.
+\end{equation}
+For odd $L$ and $A=\pi$ this gives $M_L(\pi-\epsilon)\sim2/(\pi\epsilon)$.
+The zero limit for even $L$ alone gives no conclusion about boundedness.
+
+\topic{Proof.} At an isolated band edge the ratio tends to the edge value of
+$\rho^L$ from both sides. At a collision its limits are
+$[(-1)^L-\ii]/(1-\ii)$ and $[1+\ii(-1)^L]/(1+\ii)$, which agree.
+Consequently $\Fe_a$ is continuous after extending it to the edges,
+and the one-sided square-root expansions give integrable first derivatives.
+For the positive-frequency convention $e^{-\ii nt}$ in use here,
+\begin{equation}\label{area}
+ M_L(a)=\int_{-\pi}^{\pi}
+ \overline{\Fe_a(t)}\,\ii\Fe_a'(t)\,\frac{\dd t}{2\pi}.
+\end{equation}
+Indeed, replace the conjugated factor by its Poisson smoothing of radius
+$r<1$. Its uniform convergence as $r\uparrow1$ and monotone convergence
+of $\sum n r^n|\phi_n|^2$ prove both the identity and finiteness.
+
+Take $a=A-\epsilon$. On $|t|\ge2\epsilon$ the integrand in
+\eqref{area} is $O_{A,L}(1/|t|)$.
+On $\epsilon/2\le |t|\le 2\epsilon$ put $u=|t|/\epsilon$.
+After multiplication by $\sqrt\epsilon$ the denominator and numerator have
+bounded first derivatives in $u$ away from $u=1$, and the scaled denominator
+stays bounded away from zero. Near $u=1$ multiply both once more by
+$\sqrt{|1-u|}$. On each side they are then smooth in $\sqrt{|1-u|}$
+with uniformly bounded derivatives and a nonzero leading denominator.
+Thus the integral over this annulus is $O(1)$.
+
+On $|t|\le\epsilon/2$ set $Y_\epsilon(y)=\sqrt\epsilon\,
+\Fe_{A-\epsilon}(\delta y)$. The expressions for $H_\pm$ on page 4 give
+convergence in $C^1$ on compact sets to $Y(y)=-\ii K/(\lambda+\ii y)$.
+Here $|Y_\epsilon|\le C/(1+|y|)$.
+The $t$ derivatives of numerator and denominator are $O(\epsilon^{-3/2})$,
+the numerator is $O(\epsilon^{-1/2})$ and $|D_a|\ge c_0(1+|y|)$.
+The quotient rule gives $|Y_\epsilon'|\le C/(1+y^2)$ since
+$\sqrt\epsilon\,|y|\le1/2$ in this region. Multiplying \eqref{area} by
+$\epsilon$ and using dominated convergence gives
+\[
+ \int_{\mathbb R}\overline{Y}\,\ii Y'\,\frac{\dd y}{2\pi}
+ =\frac{K^2}{2\pi}\int_{\mathbb R}
+   \frac{\lambda\,\dd y}{(\lambda^2+y^2)^2}
+ =\frac{K^2}{4\lambda^2}.
+\]
+
+\newpage
+\pagehead{08}
+\heading{Numerical cross-check}
+The companion file \texttt{check\_quantum.py} evaluates \eqref{exact}
+by split quadrature and independently divides the power series with
+coefficients $J_L(an)$ and $J_0(an)$ by FFT convolution. The omitted
+phase $\ii^L$ has unit modulus. Write $P^{[N]}=\sum_{n=1}^N|\phi_n|^2$.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\hline
+$a$ & $L$ & $P^{[131072]}$ & $P_L$ from \eqref{exact} & $P_\infty$ from \eqref{limit}\\
+\hline
+$\pi-0.01$ & 5 & 0.2527075789 & 0.2527075791 & 0.1968547965\\
+$\pi$ & 5 & 0.1830299910 & 0.1830299911 & 0.1933301895\\
+$4$ & 17 & 0.1755775627 & 0.1755775633 & 0.1447302919\\
+$7$ & 19 & 0.1499098410 & 0.1499098416 & 0.1024103042\\
+\hline
+\end{tabular}
+\end{center}
+At $v=1$, the left side of \eqref{scaling} is $0.3384,0.3597,0.3658$
+for $L=17,65,257$, approaching $1/e\approx0.3679$. The checks use
+floating-point arithmetic. Finite time sums can miss the narrow peak.
+For $L=5$ and $a=\pi-10^{-4}$, summing through $524288$ attempts gives
+$0.1936721$, still below the spectral value $0.1976324$.
+
+\heading{Checking finite observation times}
+The standalone file \texttt{check\_crossover.py} solves the triangular renewal
+system directly by recursive block substitution and convolution. It uses only
+the free Bessel propagator. For $N\delta\to u>0$ finite, summation by parts in
+\eqref{fixedtime} and $M_L(A)<\infty$ give
+\[
+ \epsilon\sum_{n=1}^{N}n|\phi_n(A-\epsilon)|^2
+ \longrightarrow
+ \frac{K^2}{4\lambda^2}\left[1-(1+2\lambda u)e^{-2\lambda u}\right].
+\]
+Indeed the uniform remainder after multiplying by $\epsilon N$ is $o(1)$,
+and the main term is a Riemann sum. With $p=L=1$ and $N$ nearest to
+$1/\delta$, the left side is $0.41680,0.43532,0.44473$ at
+$\epsilon=0.004,0.001,0.00025$. The predicted limit is $0.45458$.
+
+To test \eqref{joint} without using any infinite-time quadrature,
+let $Z_L=L[P_L^{[2L^3]}(a_L)-P_L^{[\lfloor L^3/4\rfloor]}(a_L)]$.
+The prediction is the difference of the two profiles at $s=2$ and $1/4$.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\hline
+$v$ & $Z_{17}$ & $Z_{33}$ & $Z_{65}$ & odd limit & $Z_{64}$\\
+\hline
+$1.0$ & 0.208576 & 0.209468 & 0.208028 & 0.208174 & 0.000018\\
+$1.5$ & 0.195573 & 0.193943 & 0.193794 & 0.193686 & 0.000052\\
+\hline
+\end{tabular}
+\end{center}
+The even limit is zero. These tests concern a sampling period and distance
+that vary together. The fixed-period asymptotics on page 3 do not by
+themselves control this regime.
+
+\vspace{-5pt}
+{\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{tbk} F. Thiel, E. Barkai and D. A. Kessler,
+\href{https://doi.org/10.1103/PhysRevLett.120.040502}{First Detected Arrival of a Quantum Walker on an Infinite Line},
+Phys. Rev. Lett. \textbf{120}, 040502 (2018).
+\href{https://arxiv.org/pdf/1706.05168}{Preprint, p.~4, Fig.~4 and after Eq.~(15)}.
+\bibitem{renew} H. Friedman, D. A. Kessler and E. Barkai,
+\href{https://arxiv.org/abs/1603.02046}{Quantum renewal equation for the first detection time of a quantum walk},
+\href{https://doi.org/10.1088/1751-8121/aa5191}{J. Phys. A \textbf{50}, 04LT01}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/4.22.E3}{Eq.~4.22.3, partial fraction expansion of the cotangent}.
+\end{thebibliography}}
+\end{document}
