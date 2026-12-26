@@ -1,0 +1,13 @@
+module
+
+public import QuantumDetectionLean.Basic
+public import QuantumDetectionLean.Mirror
+public import QuantumDetectionLean.Lemma3
+public import QuantumDetectionLean.Expansion
+public import QuantumDetectionLean.Area
+public import QuantumDetectionLean.Bessel.Lemma4
+public import QuantumDetectionLean.StationaryPhase.Proposition8
+public import QuantumDetectionLean.LargeL.Theorem7
+public import QuantumDetectionLean.LargeL.Theorem10
+public import QuantumDetectionLean.Model.Instantiate
+public import QuantumDetectionLean.MainTheorems

@@ -22,3 +22,6 @@ __pycache__/
 *.tmp
 *.swp
 *~
+
+# Lean 4 / Lake build artifacts
+lean/.lake/
